@@ -1,0 +1,121 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "roboto", sans-serif;
+    outline: none;
+    
+   
+}
+
+body {
+    background-color: rgb(0, 0, 0);
+}
+
+main {
+    width: 375px;
+    background: white;
+    border-radius: 20px;
+    margin: 0 auto;
+    padding: 44px 24px 23px;
+
+}
+
+.logo-top {
+    width: 300px;
+    margin: 20px auto;
+    display: block;
+}
+
+label {
+    color: rgb(0, 0, 0);
+    font-weight: 400;
+    font-size: 14px;
+}
+
+
+
+input , select {
+    background: white;
+    border: 1 px solid lightgray;
+    border-radius: 4px;
+    height: 48px;
+    width: 100%;
+    margin-bottom: 24px;
+    padding-left: 18px;
+    font-weight: 700;
+    font-size: 16px;
+    color: rgb(0, 0, 0);
+}
+
+.moeda-brasileira {
+    width: 44px;
+    height: 44px;
+    top: 425px;
+    left: 163px;
+}
+
+.moeda-americana {
+     width: 44px;
+    height: 44px;
+    top: 425px;
+    left: 163px;
+}
+
+   
+
+div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin: 10px;
+}
+
+ .seta {
+    width: 24px;
+    height: 24px;
+    top: 425px;
+    left: 163px;
+    margin: 20px 0;
+    display: block;
+}
+
+button{
+    background: rgb(0, 0, 0);
+    border: none;
+    border-radius: 5px;
+    color: white;
+    height: 48px;
+    width: 100%;
+    font-size: 18px;
+}
+
+.currency-value, .currency-value-to-convert {
+    color: rgb(0, 0, 0);
+    font-weight: 700;
+    font-size: 20px;
+}
+
+.currency{
+    color: rgb(0, 0, 0);
+    font-size: 14px;
+}
+
+button:hover{
+    background: rgb(139, 63, 105);
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+select:hover {
+    cursor: pointer;
+}
+
+section{
+    border: 1px solid black;
+    border-radius: 20px;
+    margin-top: 36px;
+    padding: 12px;
+  
+}

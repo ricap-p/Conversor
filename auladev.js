@@ -8,11 +8,11 @@ function convertValues() {
     const currencyValueConverted = document.querySelector(".currency-value"); //valor convertido//
 
 
-
     const dolarToday = 5.24
     const euroToday = 6.03
-
-
+    const poundToday = 6.98
+    const bitcoinToday = 360873
+    const valorBTC = Number(inputCurrencyValue) / bitcoinToday
 
 
     if (currencySelect.value == "dolar") {
@@ -32,6 +32,27 @@ function convertValues() {
 
     }
 
+    if (currencySelect.value == "libra") {
+        currencyValueConverted.innerHTML = new Intl.NumberFormat("en-GB", {
+            style: "currency",
+            currency: "GBP"
+        }).format(inputCurrencyValue / poundToday)
+
+    }
+
+
+
+    if (currencySelect.value == "bitcoin") {
+        currencyValueConverted.innerHTML = new Intl.NumberFormat("en-US", {
+            style: "currency",
+            currency: "BTC",
+            minimumIntegerDigits: 6,
+            maximumSignificantDigits: 6
+
+        }).format(valorBTC) 
+
+    }
+
 
     currencyValueToConvert.innerHTML = new Intl.NumberFormat("pt-BR", {
         style: "currency",
@@ -48,25 +69,37 @@ function convertValues() {
 
 
 
-function changeCurrency(){
-    
-const currencyName = document.getElementById("currency-name")
-const moedaAmericana = document.querySelector(".moeda-americana")
+function changeCurrency() {
+
+    const currencyName = document.getElementById("currency-name")
+    const moedaAmericana = document.querySelector(".moeda-americana")
 
 
 
-if(currencySelect.value == "dolar"){
-    currencyName.innerHTML = "Dolar americano"
-    moedaAmericana.src = "./assets/logo-EUA.png"
-}
+    if (currencySelect.value == "dolar") {
+        currencyName.innerHTML = "Dolar americano"
+        moedaAmericana.src = "./assets/logo-EUA.png"
+    }
 
-if (currencySelect.value == "euro") {
-currencyName.innerHTML = "Euro"
-moedaAmericana.src = "./assets/logo-euro.png"
+    if (currencySelect.value == "euro") {
+        currencyName.innerHTML = "Euro"
+        moedaAmericana.src = "./assets/logo-euro.png"
 
-}
+    }
 
-convertValues()
+    if (currencySelect.value == "libra") {
+        currencyName.innerHTML = "Libra Esterlina"
+        moedaAmericana.src = "./assets/libra.png"
+
+    }
+
+    if (currencySelect.value == "bitcoin") {
+        currencyName.innerHTML = "Btc"
+        moedaAmericana.src = "./assets/btc.png"
+
+    }
+
+    convertValues()
 
 }
 

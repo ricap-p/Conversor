@@ -1,19 +1,22 @@
 const convertButton = document.querySelector(".convert-button")
 const currencySelect = document.querySelector(".currency-select")
 
-function convertValues() {
+async function convertValues() {
 
     const inputCurrencyValue = document.querySelector(".input-currency").value;
     const currencyValueToConvert = document.querySelector(".currency-value-to-convert"); //valor em real//
     const currencyValueConverted = document.querySelector(".currency-value"); //valor convertido//
 
 
-    const dolarToday = 5.24
-    const euroToday = 6.03
-    const poundToday = 6.98
-    const bitcoinToday = 360873
-    const valorBTC = Number(inputCurrencyValue) / bitcoinToday
 
+    const data = await fetch("https://economia.awesomeapi.com.br/last/USD-BRL,EUR-BRL,GBP-BRL,BTC-BRL")
+        .then(response => response.json())
+
+    const dolarToday = data.USDBRL.high
+    const euroToday = data.EURBRL.high
+    const poundToday = data.GBPBRL.high
+    const bitcoinToday = data.BTCBRL.high
+    const valorBTC = Number(inputCurrencyValue) / bitcoinToday
 
     if (currencySelect.value == "dolar") {
         currencyValueConverted.innerHTML = new Intl.NumberFormat("en-US", {
@@ -49,7 +52,7 @@ function convertValues() {
             minimumIntegerDigits: 6,
             maximumSignificantDigits: 6
 
-        }).format(valorBTC) 
+        }).format(valorBTC)
 
     }
 
